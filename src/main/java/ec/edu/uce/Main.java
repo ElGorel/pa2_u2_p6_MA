@@ -1,11 +1,12 @@
 package ec.edu.uce;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.edu.uce.application.service.CiudadanoService;
-import ec.edu.uce.application.service.EmpleadoService;
-import ec.edu.uce.domain.model.Ciudadano;
-import ec.edu.uce.domain.model.Empleado;
+import ec.edu.uce.application.service.ClienteService;
+import ec.edu.uce.domain.model.Cliente;
+import ec.edu.uce.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -22,9 +23,8 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private CiudadanoService ciudadanoService;
-        @Inject
-        private EmpleadoService empleadoService;
+        private ClienteService clienteService;
+        
 
         @Inject
         EntityManager em;
@@ -32,46 +32,26 @@ public class Main {
         @Override
         public int run(String... args) {
 
-
-            //Ciudadano ciudadano = new Ciudadano();
-            //ciudadano.setNombre("Edison Cayambe");
-            //ciudadano.setFechaNacimiento(LocalDateTime.of(1990, 5, 20, 8, 30));
-
-            //this.ciudadanoService.registrarCiudadano(ciudadano);
-            // System.out.println("Ciudadano insertado con éxito. ID Asignado: " + ciudadano.getId());
-
-            //Ciudadano ciudadano1 = new Ciudadano();
-            //ciudadano1.setNombre("Marco Andrade");
-            //ciudadano1.setFechaNacimiento(LocalDateTime.of(1990, 5, 20, 8, 30));
+            System.out.println("inicio del programa");
 
 
-            //Empleado empleado = new Empleado();
-            //empleado.setFechaIngreso(LocalDateTime.of(2026, 06, 14, 8, 30));
-            //empleado.setSalario((double) 2000);
-            //empleado.setCiudadano(ciudadano1);
-            
-            //this.empleadoService.registrarEmpleado(empleado);
+            Cliente c = new Cliente();
+            c.setNombre("Marco Andrade");
+            c.setCedula("1805223045");
+        
+            Pedido p = new Pedido();
+            p.setTotal(100.0);
+            p.setFecha(LocalDate.of(2026, 06, 16));
+            p.setCliente(c);
 
-            Ciudadano ciudadano3 = new Ciudadano();
-            ciudadano3.setNombre("Jorge Carrera");
-            ciudadano3.setFechaNacimiento(LocalDateTime.of(1990, 5, 20, 8, 30));
+            Pedido p1 = new Pedido();
+            p1.setTotal(10.0);
+            p1.setFecha(LocalDate.of(2026, 06, 17));
+            p1.setCliente(c);
 
-            //this.ciudadanoService.registrarCiudadano(ciudadano3);
-            //System.out.println("Ciudadano insertado con éxito. ID Asignado: " + ciudadano3.getId());
-
-            //ciudadano3.setNombre("Carlos Marin");
-
-            Empleado empleado2 = new Empleado();
-            empleado2.setFechaIngreso(LocalDateTime.of(2026, 06, 14, 8, 30));
-            empleado2.setSalario( null);
-            empleado2.setCiudadano(ciudadano3);
-            
-            this.empleadoService.registrarEmpleado(empleado2);
-
-
-
-
-
+            List<Pedido> pedidos = new ArrayList<>();
+            pedidos.add(p);
+            pedidos.add(p1);
 
 
 
