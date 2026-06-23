@@ -1,9 +1,11 @@
 package ec.edu.uce;
 
-import ec.edu.uce.application.service.AlumnoService;
-import ec.edu.uce.application.service.MateriaService;
-import ec.edu.uce.domain.model.Alumno;
-import ec.edu.uce.domain.model.Materia;
+import java.time.LocalDateTime;
+
+import ec.edu.uce.application.service.CuentaBancariaService;
+import ec.edu.uce.application.service.TranferenciaService;
+import ec.edu.uce.domain.model.CuentaBancaria;
+import ec.edu.uce.domain.model.Transferencia;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -20,9 +22,9 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        AlumnoService alumnoService;
+        CuentaBancariaService cuentaBancariaService;
         @Inject
-        MateriaService materiaService;
+        TranferenciaService tranferenciaService;
         
 
         @Inject
@@ -31,81 +33,44 @@ public class Main {
         @Override
         public int run(String... args) {
 
-            System.out.println("inicio del programa");
 
-            //Alumno que tomo 2 materias
+            CuentaBancaria b1 = new CuentaBancaria();
+            b1.setNumeroCuenta("2204299007");
+            b1.setSaldo(500.00);
+            b1.setTitular("Marco Andrade");
 
-            //Alumno a1 = new Alumno();
-           // a1.setNombre("Marco");
+            CuentaBancaria b2 = new CuentaBancaria();
+            b2.setNumeroCuenta("2204299008");
+            b2.setSaldo(100.00);
+            b2.setTitular("Jorge Carrera");
 
-            //Materia m1 = new Materia();
+            cuentaBancariaService.registrarCuenta(b1);
+            cuentaBancariaService.registrarCuenta(b2);
 
-           // m1.setNombre("Av2");
-           // m1.setNumeroCreditos(4);
+            Transferencia t1 = new Transferencia();
+            t1.setCuentaOrigen(b1);
+            t1.setCuentaDestino(b2);
+            t1.setMonto(200.0);
+            t1.setFecha(LocalDateTime.of(2026, 06, 22, 18, 30));
 
-           // Materia m2 = new Materia();
-
-           // m2.setNombre("PWeb");
-           // m2.setNumeroCreditos(6);
-
-           // List<Materia> listaMaterias = List.of(m1,m2);
-
-           // a1.setMaterias(listaMaterias);
-
-           // alumnoService.registrarAlumno(a1);
-
-           // Materia m3 = new Materia();
-
-           // m3.setNombre("Distribuida");
-           // m3.setNumeroCreditos(8);
-
-           // Alumno a2 = new Alumno();
-            //a2.setNombre("Jorge");
-            //a2.setMaterias(List.of(m3));
-
-            //Alumno a3 = new Alumno();
-           // a3.setNombre("Camilo");
-           // a3.setMaterias(List.of(m3));
-
-            //m3.setAlumnos(List.of(a2,a3));
-
-            //materiaService.registrarMateria(m3);
+            tranferenciaService.RealizarTranferencia(t1);
 
 
-            Materia materias= materiaService.consultarMateria(1);
 
-            System.out.println("Materia consultada: " + materias.getNombre());
-            System.out.println("--- Lista de Estudiantes Inscritos ---");
 
-            // 2. Obtienes la lista de alumnos de esa materia y los recorres
-            if (materias.getAlumnos() != null && !materias.getAlumnos().isEmpty()) {
-    
-                // Opción A: Usando un bucle for-each tradicional
-                for (Alumno alu : materias.getAlumnos()) {
-                 System.out.println("- " + alu.getNombre());
-                }
-    
-            } else {
-                System.out.println("No hay estudiantes registrados en esta materia.");
-            }
-            
-            // 1. Buscas al alumno por su ID (ejemplo: ID 1)
-            Alumno alu = alumnoService.consultarAlumno(1); 
 
-            System.out.println("Alumno consultado: " + alu.getNombre());
-            System.out.println("--- Lista de Materias Inscritas ---");
 
-            // 2. Obtienes la lista de materias de ese alumno y las recorres
-            if (alu.getMaterias() != null && !alu.getMaterias().isEmpty()) {
-    
-                // Usamos un bucle for-each tradicional para listar cada materia
-                for (Materia mat : alu.getMaterias()) {
-                    System.out.println("- " + mat.getNombre() + " (" + mat.getNumeroCreditos() + " créditos)");
-                }
-    
-            } else {
-                System.out.println("Este alumno no tiene materias registradas.");
-            }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
